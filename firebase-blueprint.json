@@ -1,0 +1,97 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated DAYGO user profile and spending preferences stored privately per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owning this profile." },
+        "displayName": { "type": "string", "description": "User display name (1-100 chars)." },
+        "mobile": { "type": "string", "description": "Optional 10-digit mobile number." },
+        "currencySymbol": { "type": "string", "enum": ["₹", "$", "€", "£"], "description": "Preferred currency symbol." },
+        "monthlyBudget": { "type": "number", "description": "Optional monthly spending budget (>= 0)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "currencySymbol", "monthlyBudget", "createdAt", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Personal daily task item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Task title (1-200 chars)." },
+        "completed": { "type": "boolean", "description": "Whether the task is completed." },
+        "priority": { "type": "string", "enum": ["HIGH", "NORMAL", "LOW"], "description": "Task priority level." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "completed", "priority", "createdAt", "updatedAt"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "Personal note document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Note title (1-200 chars)." },
+        "content": { "type": "string", "description": "Note body text (0-10000 chars)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "content", "createdAt", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Personal expense log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Expense title (1-200 chars)." },
+        "amount": { "type": "number", "description": "Expense amount (> 0)." },
+        "category": { "type": "string", "enum": ["FOOD", "TRANSPORT", "BILLS", "SHOPPING", "HEALTH", "OTHER"], "description": "Expense category." },
+        "date": { "type": "string", "description": "ISO date YYYY-MM-DD." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "amount", "category", "date", "createdAt", "updatedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Personal calendar event entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "date": { "type": "string", "description": "ISO date YYYY-MM-DD." },
+        "title": { "type": "string", "description": "Event title (1-200 chars)." },
+        "time": { "type": "string", "description": "Optional display time string." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "date", "title", "time", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Private user profile and preferences document."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "Task" },
+      "description": "User-owned daily tasks."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "Note" },
+      "description": "User-owned notes."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "Expense" },
+      "description": "User-owned expense entries."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "Event" },
+      "description": "User-owned calendar events."
+    }
+  }
+}

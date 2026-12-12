@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix DAYGO",
+  "description": "Make Today Count — a clean, offline-first personal organizer for tasks, notes, expenses, and daily events.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
